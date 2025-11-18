@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio website</title>
+<link rel="stylesheet" href="C:\Users\HP\Desktop\HTML O\Style.css\stylev.css">
+        <!-- style.css -->
+         <style>
+ * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #111;
+  color: #f0f0f0;
+  line-height: 1.6;
+}
+
+header {
+  background: #1a1a1a;
+  padding: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #00ffee;
+}
+
+a{
+  text-decoration: none;
+  color: #f0f0f0;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  
+}
+
+.nav-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #00ffee;
+}
+
+.hero {
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #1f1f1f, #0d0d0d);
+  text-align: center;
+  padding: 20px;
+ 
+}
+#box{
+  background-image: url("C:\Users\HP\Desktop\HTML O\imgbg.jpg.jpg");
+  background-size: cover;
+}
+
+.hero-text h2 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.hero-text h2 span {
+  color: #00ffee;
+}
+
+.hero-text p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  max-width: 600px;
+}
+
+.btn {
+  background: #00ffee;
+  color: #111;
+  padding: 12px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+section {
+  padding: 80px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.about p,
+.contact p {
+  max-width: 600px;
+  margin-top: 10px;
+}
+
+.projects .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.card {
+  background: #1f1f1f;
+  padding: 20px;
+  border-radius: 12px;
+  transition: transform 0.3s ease, background 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  background: #292929;
+}
+
+.skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  list-style: none;
+  margin-top: 20px;
+  text-decoration: none;
+  color:  white;
+}
+
+.skills li {
+  background: #222;
+  padding: 10px 20px;
+  border-radius: 20px;
+  list-style: none;
+
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #1a1a1a;
+  color: #888;
+  font-size: 14px;
+}
+ 
+</style>
+
+
+
+</head>
+<body>
+
+  <header>
+    <nav>
+      <h1 class="logo">Vikas Prajapati</h1>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+<div id="box">
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Hello, I’m <span>Vikas</span></h2>
+      <p>A passionate Web Developer creating modern and responsive websites.</p>
+      <a href="#contact" class="btn">Let’s Connect</a>
+    </div>
+  </section>
+</div>
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>I am a developer who loves solving problems and building user-friendly websites with clean and efficient code.</p>
+  </section>
+
+  <section id="projects" class="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Project One</h3>
+        <p>Portfolio website with animations.</p>
+      </div>
+      <div class="card">
+        <h3>Project Two</h3>
+        <p>Landing page with custom CSS design.</p>
+      </div>
+      <div class="card">
+        <h3>Project Three</h3>
+        <p>Blog design using Flexbox and Grid.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li><a hrer="#link">HTML5</a></li>
+      <li><a hrer="#link">CSS</a></li>
+      <li><a hrer="#link">Responsive Design </a></li>
+      <li> <a href="https://github.com/vksp9198">Git & GitHub</a></li>
+     
+
+    </ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <p>Email: vp9198776636@gmail.com</p>
+    <p>LinkedIn: linkedin.com/in/yourname</p>
+    <p>Git Hub: "https://github.com/vksp9198"</p>
+    <p>Link: <a href="https://github.com/vksp9198">Git Hub</a></p>
+    
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Vikas | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
