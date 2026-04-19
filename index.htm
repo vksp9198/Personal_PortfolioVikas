@@ -2,272 +2,413 @@
 <html lang="en">
 
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio website</title>
-    <link rel="stylesheet" href="C:\Users\HP\Desktop\HTML O\Style.css\stylev.css">
-    <!-- style.css -->
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family: 'Segoe UI', sans-serif;
-        background-color: #111;
-        color: #f0f0f0;
-        line-height: 1.6;
-      }
-
-      header {
-        background: #1a1a1a;
-        padding: 20px;
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-
-      }
-
-      nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .logo {
-        font-size: 28px;
-        font-weight: bold;
-        color: #00ffee;
-      }
-
-      a {
-        text-decoration: none;
-        color: #f0f0f0;
-      }
-
-      .nav-links {
-        list-style: none;
-        display: flex;
-        gap: 90px;
-        justify-content: space-between;
-        margin-right: 44px;
-
-      }
-
-      .nav-links a {
-        color: #ccc;
-        text-decoration: none;
-        font-weight: 500;
-        transition: color 0.3s ease;
-      }
-
-      .nav-links a:hover {
-        color: #00ffee;
-      }
-
-      #humburg {
-        display: none;
-      }
-
-      /* nav responsive */
-      @media screen and (max-width:768px) {
-        nav {
-          display: flex;
-        }
-
-        .nav-links {
-          display: none;
-        }
-
-        #humburg {
-          display: flex;
-          font-weight: 900;
-          font-size: large;
-          margin-right: 4px;
-          text-align: center;
-        }
-      }
-
-      .hero {
-        height: 90vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: radial-gradient(circle, #1f1f1f, #0d0d0d);
-        text-align: center;
-        padding: 20px;
-
-      }
-
-      #box {
-        background-image: url("C:\Users\HP\Desktop\HTML O\imgbg.jpg.jpg");
-        background-size: cover;
-      }
-
-      .hero-text h2 {
-        font-size: 40px;
-        margin-bottom: 20px;
-      }
-
-      .hero-text h2 span {
-        color: #00ffee;
-      }
-
-      .hero-text p {
-        font-size: 18px;
-        margin-bottom: 30px;
-        max-width: 600px;
-      }
-
-      .btn {
-        background: #00ffee;
-        color: #111;
-        padding: 12px 25px;
-        border-radius: 25px;
-        text-decoration: none;
-        font-weight: bold;
-        transition: transform 0.3s ease;
-      }
-
-      .btn:hover {
-        transform: scale(1.1);
-      }
-
-      section {
-        padding: 80px 20px;
-        max-width: 1000px;
-        margin: auto;
-      }
-
-      .about p,
-      .contact p {
-        max-width: 600px;
-        margin-top: 10px;
-      }
-
-      .projects .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 30px;
-        margin-top: 30px;
-      }
-
-      .card {
-        background: #1f1f1f;
-        padding: 20px;
-        border-radius: 12px;
-        transition: transform 0.3s ease, background 0.3s;
-      }
-
-      .card:hover {
-        transform: translateY(-10px);
-        background: #292929;
-      }
-
-      .skills ul {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-        list-style: none;
-        margin-top: 20px;
-        text-decoration: none;
-        color: white;
-      }
-
-      .skills li {
-        background: #222;
-        padding: 10px 20px;
-        border-radius: 20px;
-        list-style: none;
-
-      }
-
-      footer {
-        text-align: center;
-        padding: 20px;
-        background: #1a1a1a;
-        color: #888;
-        font-size: 14px;
-      }
-    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vikas Prajapati | Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
 
 
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
+    <!-- Custom Tailwind Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              aqua: "#00FFF5",
+              darkbg: "#050505",
+              darkcard: "#0e0e0e",
+              graytext: "#cfcfcf",
+              white: "#fff"
+            },
+            boxShadow: {
+              glow: "0px 0px 20px rgba(0, 255, 245, 0.5)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Icons -->
+    <script src="https://kit.fontawesome.com/4c75b7f79d.js" crossorigin="anonymous"></script>
   </head>
 
-  <body>
+  <body class="bg-darkbg text-white overflow-x-hidden">
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-black/60 backdrop-blur-lg border-b border-white/10">
+      <nav class="max-w-6xl mx-auto flex items-center justify-between px-5 py-4">
+        <h1 class="text-xl font-bold tracking-wide text-aqua glow-text">
+          Vikas<span class="text-white">Prajapati</span>
+        </h1>
 
-    <header>
-      <nav>
-        <h1 class="logo">Vikas Prajapati</h1>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
+        <!-- Desktop Menu -->
+        <ul class="hidden md:flex items-center gap-8 font-medium">
+          <li><a class="navLink hover:text-aqua transition-all" href="#home">Home</a></li>
+          <li><a class="navLink hover:text-aqua transition-all" href="#about">About</a></li>
+          <li><a class="navLink hover:text-aqua transition-all" href="#skills">Skills</a></li>
+          <li><a class="navLink hover:text-aqua transition-all" href="#projects">Projects</a></li>
+          <li><a class="navLink hover:text-aqua transition-all" href="#contact">Contact</a></li>
         </ul>
-        <a id="humburg" href="#">&#8801;</a>
+
+        <!-- Buttons -->
+        <div class="hidden md:flex gap-3">
+          <a href="https://github.com/vksp9198/" target="_blank"
+            class="px-4 py-2 rounded-lg border border-aqua text-aqua hover:bg-aqua hover:text-black transition-all duration-300 hover:shadow-glow">
+            GitHub
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="menuBtn" class="md:hidden text-aqua text-2xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
       </nav>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="md:hidden hidden flex-col gap-4 px-6 py-6 bg-black/95 border-t border-white/10">
+        <a class="mobileLink hover:text-aqua transition-all" href="#home">Home</a>
+        <a class="mobileLink hover:text-aqua transition-all" href="#about">About</a>
+        <a class="mobileLink hover:text-aqua transition-all" href="#skills">Skills</a>
+        <a class="mobileLink hover:text-aqua transition-all" href="#projects">Projects</a>
+        <a class="mobileLink hover:text-aqua transition-all" href="#contact">Contact</a>
+
+        <a href="https://github.com/vksp9198/" target="_blank"
+          class="w-fit px-4 py-2 rounded-lg border border-aqua text-aqua hover:bg-aqua hover:text-black transition-all duration-300 hover:shadow-glow">
+          GitHub
+        </a>
+      </div>
     </header>
-    <div id="box">
-      <section class="hero">
-        <div class="hero-text">
-          <h2>Hello, I’m <span>Vikas</span></h2>
-          <p>A passionate Web Developer creating modern and responsive websites.</p>
-          <a href="#contact" class="btn">Let’s Connect</a>
+
+    <!-- Main -->
+    <main class="pt-24">
+      <!-- Hero Section -->
+      <section id="home" class="max-w-6xl mx-auto px-5 py-16">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div class="reveal">
+            <p class="text-aqua font-semibold tracking-wide">
+              👋 Hello, I am
+            </p>
+
+            <h1 class="text-4xl md:text-5xl font-bold leading-tight mt-2">
+              Vikas <span class="text-aqua">Prajapati</span>
+            </h1>
+
+            <p class="text-graytext mt-5 text-lg leading-relaxed">
+              A passionate <span class="text-aqua font-semibold">Frontend Developer</span>
+              learning React.js and building responsive modern websites using
+              HTML, CSS, JavaScript, and Tailwind CSS.
+            </p>
+
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a href="#projects"
+                class="px-6 py-3 rounded-lg bg-aqua text-black font-semibold hover:scale-105 transition-all duration-300 shadow-glow">
+                View Projects
+              </a>
+
+              <a href="#contact"
+                class="px-6 py-3 rounded-lg border border-aqua text-aqua font-semibold hover:bg-aqua hover:text-black transition-all duration-300 hover:shadow-glow">
+                Contact Me
+              </a>
+            </div>
+
+            <!-- Social Icons -->
+            <div class="flex gap-5 mt-8 text-xl">
+              <a href="https://github.com/vksp9198/" target="_blank" class="socialIcon">
+                <i class="fa-brands fa-github"></i>
+              </a>
+              <a href="#" class="socialIcon">
+                <i class="fa-brands fa-linkedin"></i>
+              </a>
+              <a href="#" class="socialIcon">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Card -->
+          <div class="reveal">
+            <div
+              class="p-8 rounded-2xl bg-darkcard border border-white/10 hover:border-aqua transition-all duration-300 hover:shadow-glow floating-card">
+              <h2 class="text-2xl font-bold text-aqua">Quick Info</h2>
+
+              <div class="mt-6 space-y-4 text-graytext">
+                <p><span class="text-white font-semibold">Location:</span> Navi Mumbai</p>
+                <p><span class="text-white font-semibold">Role:</span> Frontend Developer (Internship)</p>
+                <p><span class="text-white font-semibold">Learning:</span> React.js</p>
+                <p><span class="text-white font-semibold">GitHub:</span> vksp9198</p>
+              </div>
+
+              <div class="mt-8">
+                <p class="text-white font-semibold mb-2">Main Skills:</p>
+                <div class="flex flex-wrap gap-3">
+                  <span class="tag">HTML</span>
+                  <span class="tag">CSS</span>
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">Tailwind</span>
+                  <span class="tag">React</span>
+                  <span class="tag">C</span>
+                  <span class="tag">C++</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-    </div>
-    <section id="about" class="about">
-      <h2>About Me</h2>
-      <p>I am a developer who loves solving problems and building user-friendly websites with clean and efficient code.
-      </p>
-    </section>
 
-    <section id="projects" class="projects">
-      <h2>Projects</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Project One</h3>
-          <p>Portfolio website with animations.</p>
+      <!-- About Section -->
+      <section id="about" class="bg-black/30 py-16 border-y border-white/10">
+        <div class="max-w-6xl mx-auto px-5">
+          <div class="reveal text-center">
+            <h2 class="sectionTitle">About Me</h2>
+            <p class="sectionDesc">
+              A quick introduction about who I am and what I do.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-10 mt-12 items-center">
+            <div class="reveal">
+              <div
+                class="p-8 rounded-2xl bg-darkcard border border-white/10 hover:border-aqua transition-all duration-300">
+                <h3 class="text-2xl font-bold text-aqua">Who Am I?</h3>
+                <p class="text-graytext mt-4 leading-relaxed">
+                  My name is <span class="text-white font-semibold">Vikas Prajapati</span>.
+                  I am a beginner frontend developer who loves creating clean and
+                  modern UI designs. I am currently learning
+                  <span class="text-aqua font-semibold">React.js</span> and improving
+                  my JavaScript skills.
+                </p>
+
+                <!-- <p class="text-graytext mt-4 leading-relaxed">
+                  I want an internship where I can work on real projects,
+                  learn from professionals, and grow my career as a developer.
+                </p> -->
+                <p class="text-graytext mt-6">
+                  Currently focused on learning Web Development & Programming.
+                </p>
+              </div>
+            </div>
+
+            <div class="reveal">
+              <div
+                class="p-8 rounded-2xl bg-darkcard border border-white/10 hover:border-aqua transition-all duration-300">
+                <h3 class="text-2xl font-bold text-aqua">Education</h3>
+
+                <div class="mt-6 space-y-5 text-graytext">
+                  <div class="border-l-4 border-aqua pl-4">
+                    <p class="text-white font-semibold">
+                      12th HSC (Science) - UP Board
+                    </p>
+                    <p>2024 | 68%</p>
+                  </div>
+
+                  <div class="border-l-4 border-aqua pl-4">
+                    <p class="text-white font-semibold">
+                      10th SSC - UP Board
+                    </p>
+                    <p>2022 | 80.33%</p>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="card">
-          <h3>Project Two</h3>
-          <p>Landing page with custom CSS design.</p>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="py-16">
+        <div class="max-w-6xl mx-auto px-5">
+          <div class="reveal text-center">
+            <h2 class="sectionTitle">Skills</h2>
+            <p class="sectionDesc">
+              These are the technologies I use and currently learning.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+            <div class="skillCard reveal">
+              <h3 class="skillTitle">Frontend</h3>
+              <p class="skillText">HTML5, CSS3, JavaScript (ES6)</p>
+            </div>
+
+            <div class="skillCard reveal">
+              <h3 class="skillTitle">Framework</h3>
+              <p class="skillText">React.js (Learning)</p>
+            </div>
+
+            <div class="skillCard reveal">
+              <h3 class="skillTitle">Styling</h3>
+              <p class="skillText">Tailwind CSS (Basic)</p>
+            </div>
+
+            <div class="skillCard reveal">
+              <h3 class="skillTitle">Programming</h3>
+              <p class="skillText">C, C++</p>
+            </div>
+
+            <div class="skillCard reveal">
+              <h3 class="skillTitle">Tools</h3>
+              <p class="skillText">Git, GitHub, VS Code</p>
+            </div>
+
+            <div class="skillCard reveal">
+              <h3 class="skillTitle">Concepts</h3>
+              <p class="skillText">Responsive Design, DOM, UI Development</p>
+            </div>
+          </div>
         </div>
-        <div class="card">
-          <h3>Project Three</h3>
-          <p>Blog design using Flexbox and Grid.</p>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="bg-black/30 py-16 border-y border-white/10">
+        <div class="max-w-6xl mx-auto px-5">
+          <div class="reveal text-center">
+            <h2 class="sectionTitle">Projects</h2>
+            <p class="sectionDesc">
+              Some projects I created to practice and improve my skills.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+            <div class="projectCard reveal">
+              <h3 class="projectTitle">Esports Tournament Website</h3>
+              <p class="projectDesc">
+                A responsive esports website with modern UI using HTML, CSS, and JavaScript.
+              </p>
+              <div class="projectTags">
+                <span>HTML</span><span>CSS</span><span>JS</span>
+              </div>
+              <a href="#" class="projectBtn">View Project</a>
+            </div>
+
+            <div class="projectCard reveal">
+              <h3 class="projectTitle">Portfolio Website</h3>
+              <p class="projectDesc">
+                Personal portfolio website showcasing skills, projects, and contact section.
+              </p>
+              <div class="projectTags">
+                <span>Tailwind</span><span>Responsive</span>
+              </div>
+              <a href="#" class="projectBtn">View Project</a>
+            </div>
+
+            <div class="projectCard reveal">
+              <h3 class="projectTitle">React Practice Projects</h3>
+              <p class="projectDesc">
+                Small React components and UI layouts for learning and practice.
+              </p>
+              <div class="projectTags">
+                <span>React</span><span>JS</span>
+              </div>
+              <a href="#" class="projectBtn">View Project</a>
+            </div>
+          </div>
+
+          <div class="reveal text-center mt-10">
+            <a href="https://github.com/vksp9198/" target="_blank"
+              class="inline-block px-6 py-3 rounded-lg border border-aqua text-aqua font-semibold hover:bg-aqua hover:text-black transition-all duration-300 hover:shadow-glow">
+              View More on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="py-16">
+        <div class="max-w-6xl mx-auto px-5">
+          <div class="reveal text-center">
+            <h2 class="sectionTitle">Contact</h2>
+            <p class="sectionDesc">
+              Feel free to contact me for internship opportunities or projects.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8 mt-12">
+            <div class="reveal contactCard">
+              <h3 class="text-2xl font-bold text-aqua">Contact Info</h3>
+
+              <div class="mt-6 space-y-4 text-graytext">
+                <p>
+                  <span class="text-white font-semibold">Email:</span>
+                  prajapativikas919877@gmail.com
+                </p>
+                <p>
+                  <span class="text-white font-semibold">Phone:</span>
+                  +91 9198776636
+                </p>
+                <p>
+                  <span class="text-white font-semibold">Location:</span>
+                  Navi Mumbai, Maharashtra
+                </p>
+              </div>
+
+              <div class="flex gap-5 mt-8 text-2xl">
+                <a href="https://github.com/vksp9198/" target="_blank" class="socialIcon">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="#" class="socialIcon">
+                  <i class="fa-brands fa-linkedin"></i>
+                </a>
+                <a href="#" class="socialIcon">
+                  <i class="fa-brands fa-instagram"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="reveal contactCard">
+              <h3 class="text-2xl font-bold text-aqua">Send Message</h3>
+
+              <form class="mt-6 space-y-4">
+                <input class="formInput" type="text" placeholder="Your Name" required />
+                <input class="formInput" type="email" placeholder="Your Email" required />
+                <textarea class="formInput h-32 resize-none" placeholder="Your Message" required></textarea>
+
+                <button type="submit"
+                  class="w-full py-3 rounded-lg bg-aqua text-black font-semibold hover:scale-105 transition-all duration-300 shadow-glow">
+                  Send Message
+                </button>
+              </form>
+
+              <p class="text-graytext mt-4 text-sm">
+                Note: (Form is UI only.)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-6 bg-black/70">
+      <div class="max-w-6xl mx-auto px-5 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-graytext text-sm text-center">
+          &copy; 2026 Vikas Prajapati | All Rights Reserved
+        </p>
+
+        <div class="flex gap-5 text-lg ">
+          <a href="https://github.com/vksp9198/" target="_blank" class="socialIcon">
+            <i class="ri-github-fill"> Github</i>
+          </a>
+          <a href="#" class="socialIcon">
+            <i class="ri-linkedin-fill"> Linkedin</i>
+          </a>
+          <a href="#" class="socialIcon">
+            <i class="ri-instagram-fill"> Instagram</i>
+          </a>
+          <a href="https://wa.me/9198776636" class="socialIcon">
+            <i class="ri-whatsapp-fill"> Whatsapp</i>
+          </a>
         </div>
       </div>
-    </section>
-
-    <section id="skills" class="skills">
-      <h2>Skills</h2>
-      <ul>
-        <li><a hrer="#link">HTML5</a></li>
-        <li><a hrer="#link">CSS</a></li>
-        <li><a hrer="#link">Responsive Design </a></li>
-        <li> <a href="https://github.com/vksp9198">Git & GitHub</a></li>
-
-
-      </ul>
-    </section>
-
-    <section id="contact" class="contact">
-      <h2>Contact Me</h2>
-      <p>Email: vp9198776636@gmail.com</p>
-      <p>LinkedIn: linkedin.com/in/yourname</p>
-      <p>Git Hub: "https://github.com/vksp9198"</p>
-      <p>Link: <a href="https://github.com/vksp9198">Git Hub</a></p>
-
-    </section>
-
-    <footer>
-      <p>&copy; 2025 Vikas | All Rights Reserved</p>
     </footer>
 
+    <!-- JS -->
+    <script src="script.js"></script>
   </body>
 
 </html>
